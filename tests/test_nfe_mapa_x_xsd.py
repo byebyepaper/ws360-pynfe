@@ -21,23 +21,11 @@ XSDS = [RAIZ / "XSDs" / "NF-e" / f for f in ("leiauteNFe_v4.00.xsd", "DFeTiposBa
 # Caminhos que o PL_010i não tem mais, de propósito fora desta lista de pendências só
 # quando forem refeitos no leiaute novo. Ficam no mapa para que um cliente que mande os
 # campos receba o erro do gate de schema, em vez de o campo sumir em silêncio.
-# - monofásica: leiaute reformulado na NT 2025.002 v1.50 (produção 03/11/2026);
-# - pISEspec: saiu do grupo IS no mesmo pacote.
+# - pISEspec: saiu do grupo IS na NT 2025.002 v1.50 (o IS só começa em 2027).
+# A monofásica, que também estava aqui, foi refeita no leiaute novo (BBP-2177).
 # Nenhuma emissão de nenhum hub usou esses campos (medido em 15/12/2026, BBP-2177).
 QUEBRADOS_CONHECIDOS = {
     "itens[]/tributos/is/aliquotaEspecifica",
-    *(
-        f"itens[]/tributos/ibscbs/monofasico/{c}"
-        for c in (
-            "quantidade", "aliquotaAdRemIbs", "aliquotaAdRemCbs", "valorIbs", "valorCbs",
-            "quantidadeRetencao", "aliquotaAdRemIbsRetencao", "valorIbsRetencao",
-            "aliquotaAdRemCbsRetencao", "valorCbsRetencao",
-            "quantidadeRetida", "aliquotaAdRemIbsRetida", "valorIbsRetido",
-            "aliquotaAdRemCbsRetida", "valorCbsRetida",
-            "aliquotaIbsDiferimento", "valorIbsDiferimento", "aliquotaCbsDiferimento",
-            "valorCbsDiferimento", "valorTotalIbs", "valorTotalCbs",
-        )
-    ),
 }
 
 
@@ -186,5 +174,40 @@ IB = "NFe/infNFe/det/imposto/IBSCBS"
 )
 def test_campos_da_nt_2025_002_v160_no_mapa(mapa, resolver, chave, caminho):
     """Grupos e campos que o schema da 1ª etapa (14/12/2026) criou."""
+    assert dict(_caminhos(mapa)).get(chave) == caminho
+    assert resolver(caminho) is None
+
+
+MONO = f"{IB}/gIBSCBSMono"
+
+
+@pytest.mark.parametrize(
+    "chave,caminho",
+    [
+        ("codigoIndicadorOperacao", "NFe/infNFe/ide/cIndOp"),
+        ("compraGovernamental/documentosAnteriores[]/chave", "NFe/infNFe/ide/gCompraGov/refDFeAnt[]"),
+        ("emitente/regimeIbsCbs", "NFe/infNFe/emit/tpRegimeIBSCBS"),
+        ("emitente/inscricaoSuframa", "NFe/infNFe/emit/ISUFEmit"),
+        ("itens[]/codigoAtividadeSimples", "NFe/infNFe/det/prod/cAtivSN"),
+        ("itens[]/tributos/ibscbs/uf/devolucao/percentual", f"{IB}/gIBSCBS/gIBSUF/gDevTrib/pDevTrib"),
+        ("itens[]/tributos/ibscbs/cbs/devolucao/percentual", f"{IB}/gIBSCBS/gCBS/gDevTrib/pDevTrib"),
+        ("itens[]/tributos/ibscbs/cbs/areaIncentivada/tipo", f"{IB}/gIBSCBS/gCBS/gALCZFMCBS/tpALCZFMCBS"),
+        ("itens[]/tributos/ibscbs/simplesNacional/ibs/valor", f"{IB}/gTribSN/gIBSSN/vIBSSN"),
+        ("itens[]/tributos/ibscbs/simplesNacional/cbs/aliquota", f"{IB}/gTribSN/gCBSSN/pCBSSN"),
+        ("itens[]/tributos/ibscbs/monofasico/ibsAdRem/padrao/aliquota", f"{MONO}/gIBSMonoAdRem/gMonoPadrao/adRemIBS"),
+        ("itens[]/tributos/ibscbs/monofasico/ibsAdValorem/padrao/valorUF", f"{MONO}/gIBSMonoAdValorem/gMonoPadrao/vIBSMonoUF"),
+        ("itens[]/tributos/ibscbs/monofasico/cbsAdRem/retido/valor", f"{MONO}/gCBSMonoAdRem/gMonoRet/vCBSMonoRet"),
+        ("itens[]/tributos/ibscbs/monofasico/cbsAdValorem/diferencaBiocombustivel/valor", f"{MONO}/gCBSMonoAdValorem/gpBioDiferenca/vCBSDiferenca"),
+        ("itens[]/tributos/ibscbs/monofasico/valorTotalIbs", f"{MONO}/vTotIBSMonoItem"),
+        ("total/valorIbsSimplesNacional", "NFe/infNFe/total/IBSCBSTot/gTribSN/vIBSSN"),
+        ("total/valorCbsMonoRetencao", "NFe/infNFe/total/IBSCBSTot/gMono/vCBSMonoReten"),
+        ("vinculacaoPagamento[]/numeroPagamento", "NFe/infNFe/gPgtoVinc/gPgto[]/@nPag"),
+        ("vinculacaoPagamento[]/idTransacao", "NFe/infNFe/gPgtoVinc/gPgto[]/@idTransacao"),
+        ("vinculacaoPagamento[]/cnpjBaseInstituicao", "NFe/infNFe/gPgtoVinc/gPgto[]/CNPJBasePSP"),
+    ],
+)
+def test_campos_do_simples_pagamento_v140_e_monofasica_no_mapa(mapa, resolver, chave, caminho):
+    """NT 2026.005 (Simples), NT 2026.006 (gPgtoVinc), NT 2025.002 v1.40 e o leiaute novo
+    da monofásica (v1.50)."""
     assert dict(_caminhos(mapa)).get(chave) == caminho
     assert resolver(caminho) is None
