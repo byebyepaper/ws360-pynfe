@@ -140,3 +140,51 @@ def test_vprodliqtot_e_filho_de_total_antes_do_icmstot():
     seq = total.find(f"{XS}complexType/{XS}sequence")
     nomes = [c.get("name") for c in seq if c.tag == XS + "element"]
     assert nomes[:2] == ["vProdLiqTot", "ICMSTot"]
+
+
+IB = "NFe/infNFe/det/imposto/IBSCBS"
+
+
+@pytest.mark.parametrize(
+    "chave,caminho",
+    [
+        (
+            "emitente/identificacaoAdicional/cpf",
+            "NFe/infNFe/emit/gIdentificacaoAdicional/CPFAdicional",
+        ),
+        (
+            "emitente/identificacaoAdicional/cnpj",
+            "NFe/infNFe/emit/gIdentificacaoAdicional/CNPJAdicional",
+        ),
+        ("emitente/contranotaProdutorRural", "NFe/infNFe/emit/gContranotaPR/cIndOpCN"),
+        ("destinatario/codigoObra", "NFe/infNFe/dest/cCIBObra"),
+        (
+            "destinatario/identificacaoAdicional/cnpj",
+            "NFe/infNFe/dest/gIdentificacaoAdicional/CNPJAdicional",
+        ),
+        ("itens[]/numeroDpi", "NFe/infNFe/det/prod/nDPI"),
+        ("itens[]/identificacaoProduto/tipo", "NFe/infNFe/det/prod/identProd/tpIdentProd"),
+        ("itens[]/identificacaoProduto/codigo", "NFe/infNFe/det/prod/identProd/cIdentProd"),
+        ("itens[]/identificacaoProduto/automotor", "NFe/infNFe/det/prod/identProd/indAutomotor"),
+        ("itens[]/tributos/ibscbs/reducaoBaseCalculo/valorIbs", f"{IB}/gIBSCBS/gRedBC/vRedBCIBS"),
+        ("itens[]/tributos/ibscbs/reducaoBaseCalculo/valorCbs", f"{IB}/gIBSCBS/gRedBC/vRedBCCBS"),
+        ("itens[]/tributos/ibscbs/cbs/indicadorTransicao408", f"{IB}/gIBSCBS/gCBS/indTransicao408"),
+        ("itens[]/tributos/ibscbs/transferenciaCredito/competencia", f"{IB}/gTransfCred/competApur"),
+        ("itens[]/tributos/ibscbs/estornoCredito/dataPerda", f"{IB}/gEstornoCred/dPerda"),
+        (
+            "itens[]/tributos/ibscbs/creditoPresumidoOperacao/declaracaoPagamento",
+            f"{IB}/gCredPresOper/xDecPag",
+        ),
+        ("itens[]/dfeReferenciado[]/chaveAcesso", "NFe/infNFe/det/DFeReferenciado[]/chaveAcesso"),
+        ("itens[]/dfeReferenciado[]/numero", "NFe/infNFe/det/DFeReferenciado[]/nItem"),
+        (
+            "itens[]/dfeReferenciado[]/indicadorReferenciaPerda",
+            "NFe/infNFe/det/DFeReferenciado[]/indRefPerda",
+        ),
+        ("itens[]/pagamentoAntecipado[]/chave", "NFe/infNFe/det/gPagAntecipado/gRefNFe[]/refNFe"),
+    ],
+)
+def test_campos_da_nt_2025_002_v160_no_mapa(mapa, resolver, chave, caminho):
+    """Grupos e campos que o schema da 1ª etapa (14/12/2026) criou."""
+    assert dict(_caminhos(mapa)).get(chave) == caminho
+    assert resolver(caminho) is None
