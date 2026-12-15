@@ -118,7 +118,7 @@ def test_todo_caminho_do_mapa_existe_no_xsd(mapa, resolver):
 @pytest.mark.parametrize(
     "chave,caminho",
     [
-        ("itens[]/valorUnitario/comercialLiquido", "NFe/infNFe/det/prod/vUnComLiq"),
+        ("itens[]/valorUnitarioLiquido", "NFe/infNFe/det/prod/vUnComLiq"),
         ("itens[]/valorLiquido", "NFe/infNFe/det/prod/vProdLiq"),
         ("total/valorProdutosServicosLiquido", "NFe/infNFe/total/vProdLiqTot"),
         (

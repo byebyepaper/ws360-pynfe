@@ -353,10 +353,10 @@
         },
         "valorUnitario": {
             "comercial": "NFe/infNFe/det/prod/vUnCom",
-            "tributavel": "NFe/infNFe/det/prod/vUnTrib",
-            "comercialLiquido": "NFe/infNFe/det/prod/vUnComLiq"
+            "tributavel": "NFe/infNFe/det/prod/vUnTrib"
         },
         "valor": "NFe/infNFe/det/prod/vProd",
+        "valorUnitarioLiquido": "NFe/infNFe/det/prod/vUnComLiq",
         "valorLiquido": "NFe/infNFe/det/prod/vProdLiq",
         "codigoEANTributavel": "NFe/infNFe/det/prod/cEANTrib",
         "codigoBarrasTributavel": "NFe/infNFe/det/prod/cBarraTrib",
