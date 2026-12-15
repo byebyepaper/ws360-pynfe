@@ -57,7 +57,12 @@
         "inscricaoEstadualSubstituto": "NFe/infNFe/emit/IEST",
         "inscricaoMunicipal": "NFe/infNFe/emit/IM",
         "cnae": "NFe/infNFe/emit/CNAE", 
-        "regimeTributario": "NFe/infNFe/emit/CRT"
+        "regimeTributario": "NFe/infNFe/emit/CRT",
+        "identificacaoAdicional": {
+            "cpf": "NFe/infNFe/emit/gIdentificacaoAdicional/CPFAdicional",
+            "cnpj": "NFe/infNFe/emit/gIdentificacaoAdicional/CNPJAdicional"
+        },
+        "contranotaProdutorRural": "NFe/infNFe/emit/gContranotaPR/cIndOpCN"
     },
     "avulsa": {
         "cnpj": "NFe/infNFe/avulsa/CNPJ",
@@ -93,7 +98,12 @@
         "inscricaoEstadual": "NFe/infNFe/dest/IE",
         "inscricaoSuframa": "NFe/infNFe/dest/ISUF",
         "inscricaoMunicipal": "NFe/infNFe/dest/IM",
-        "email": "NFe/infNFe/dest/email"
+        "email": "NFe/infNFe/dest/email",
+        "codigoObra": "NFe/infNFe/dest/cCIBObra",
+        "identificacaoAdicional": {
+            "cpf": "NFe/infNFe/dest/gIdentificacaoAdicional/CPFAdicional",
+            "cnpj": "NFe/infNFe/dest/gIdentificacaoAdicional/CNPJAdicional"
+        }
     },
     "localRetirada": {
         "cpfCnpj": "NFe/infNFe/retirada/CNPJ",
@@ -366,10 +376,16 @@
         "valorOutros": "NFe/infNFe/det/prod/vOutro",
         "compoeTotal": "NFe/infNFe/det/prod/indTot",
         "tipoCreditoPresumidoIbsZFM": "NFe/infNFe/det/prod/tpCredPresIBSZFM",
+        "numeroDpi": "NFe/infNFe/det/prod/nDPI",
         "indicadorBemMovelUsado": "NFe/infNFe/det/prod/indBemMovelUsado",
         "numeroCompra": "NFe/infNFe/det/prod/xPed",
         "pedidoCompra": "NFe/infNFe/det/prod/nItemPed",
         "numeroFci": "NFe/infNFe/det/prod/nFCI",
+        "identificacaoProduto": {
+            "tipo": "NFe/infNFe/det/prod/identProd/tpIdentProd",
+            "codigo": "NFe/infNFe/det/prod/identProd/cIdentProd",
+            "automotor": "NFe/infNFe/det/prod/identProd/indAutomotor"
+        },
         "veiculo": {
             "tipoOperacao": "NFe/infNFe/det/prod/veicProd/tpOp",
             "chassi": "NFe/infNFe/det/prod/veicProd/chassi",
@@ -753,6 +769,10 @@
                 "classificacao": "NFe/infNFe/det/imposto/IBSCBS/cClassTrib",
                 "indicadorDoacao": "NFe/infNFe/det/imposto/IBSCBS/indDoacao",
                 "baseCalculo": "NFe/infNFe/det/imposto/IBSCBS/gIBSCBS/vBC",
+                "reducaoBaseCalculo": {
+                    "valorIbs": "NFe/infNFe/det/imposto/IBSCBS/gIBSCBS/gRedBC/vRedBCIBS",
+                    "valorCbs": "NFe/infNFe/det/imposto/IBSCBS/gIBSCBS/gRedBC/vRedBCCBS"
+                },
                 "uf": {
                     "aliquota": "NFe/infNFe/det/imposto/IBSCBS/gIBSCBS/gIBSUF/pIBSUF",
                     "diferimento": {
@@ -786,6 +806,7 @@
                 "valorIbs": "NFe/infNFe/det/imposto/IBSCBS/gIBSCBS/vIBS",
                 "cbs": {
                     "aliquota": "NFe/infNFe/det/imposto/IBSCBS/gIBSCBS/gCBS/pCBS",
+                    "indicadorTransicao408": "NFe/infNFe/det/imposto/IBSCBS/gIBSCBS/gCBS/indTransicao408",
                     "diferimento": {
                         "aliquota": "NFe/infNFe/det/imposto/IBSCBS/gIBSCBS/gCBS/gDif/pDif",
                         "valor": "NFe/infNFe/det/imposto/IBSCBS/gIBSCBS/gCBS/gDif/vDif"
@@ -844,6 +865,7 @@
                     "valorTotalCbs": "NFe/infNFe/det/imposto/IBSCBS/gIBSCBSMono/gMonoDif/vTotCBSMonoItem"
                 },
                 "transferenciaCredito": {
+                    "competencia": "NFe/infNFe/det/imposto/IBSCBS/gTransfCred/competApur",
                     "valorIbs": "NFe/infNFe/det/imposto/IBSCBS/gTransfCred/vIBS",
                     "valorCbs": "NFe/infNFe/det/imposto/IBSCBS/gTransfCred/vCBS"
                 },
@@ -854,11 +876,13 @@
                 },
                 "estornoCredito": {
                     "valorIbsEstornado": "NFe/infNFe/det/imposto/IBSCBS/gEstornoCred/vIBSEstCred",
-                    "valorCbsEstornado": "NFe/infNFe/det/imposto/IBSCBS/gEstornoCred/vCBSEstCred"
+                    "valorCbsEstornado": "NFe/infNFe/det/imposto/IBSCBS/gEstornoCred/vCBSEstCred",
+                    "dataPerda": "NFe/infNFe/det/imposto/IBSCBS/gEstornoCred/dPerda"
                 },
                 "creditoPresumidoOperacao": {
                     "baseCalculo": "NFe/infNFe/det/imposto/IBSCBS/gCredPresOper/vBCCredPres",
-                    "codigo": "NFe/infNFe/det/imposto/IBSCBS/gCredPresOper/cCredPres"
+                    "codigo": "NFe/infNFe/det/imposto/IBSCBS/gCredPresOper/cCredPres",
+                    "declaracaoPagamento": "NFe/infNFe/det/imposto/IBSCBS/gCredPresOper/xDecPag"
                 },
                 "ibsCreditoPresumido": {
                     "percentual": "NFe/infNFe/det/imposto/IBSCBS/gCredPresOper/gIBSCredPres/pCredPres",
@@ -1049,10 +1073,14 @@
             }]
         },
         "valorTotal": "NFe/infNFe/det/vItem",
-        "dfeReferenciado": {
-            "chaveAcesso": "NFe/infNFe/det/DFeReferenciado/chaveAcesso",
-            "numero": "NFe/infNFe/det/DFeReferenciado/nItem"
-        }
+        "dfeReferenciado": [{
+            "chaveAcesso": "NFe/infNFe/det/DFeReferenciado[]/chaveAcesso",
+            "numero": "NFe/infNFe/det/DFeReferenciado[]/nItem",
+            "indicadorReferenciaPerda": "NFe/infNFe/det/DFeReferenciado[]/indRefPerda"
+        }],
+        "pagamentoAntecipado": [{
+            "chave": "NFe/infNFe/det/gPagAntecipado/gRefNFe[]/refNFe"
+        }]
     }],
     "pagamentos": [{
         "aVista": "NFe/infNFe/pag/detPag[]/indPag",
