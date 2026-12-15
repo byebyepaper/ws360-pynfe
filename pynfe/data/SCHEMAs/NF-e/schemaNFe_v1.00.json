@@ -10,7 +10,7 @@
     "dataEmissao": "NFe/infNFe/ide/dhEmi",
     "dataSaidaEntradaTz": "NFe/infNFe/ide/dhSaiEnt",
     "saida": "NFe/infNFe/ide/tpNF",
-    "dataPrevistaEntrega": "NFe/infNFe/ide/dhPrevEntrega",
+    "dataPrevistaEntrega": "NFe/infNFe/ide/dPrevEntrega",
     "codigoIdentificacaoDestino": "NFe/infNFe/ide/idDest",
     "codigoMunicipioFatoGerador": "NFe/infNFe/ide/cMunFG",
     "codigoMunicipioFatoGeradorIBS": "NFe/infNFe/ide/cMunFGIBS",
@@ -150,6 +150,7 @@
         "baseCalculoMonoRetido": "NFe/infNFe/total/ICMSTot/qBCMonoRet",
         "valorIcmsMonoRetido": "NFe/infNFe/total/ICMSTot/vICMSMonoRet",
         "valorProdutosServicos": "NFe/infNFe/total/ICMSTot/vProd",
+        "valorProdutosServicosLiquido": "NFe/infNFe/total/vProdLiqTot",
         "valorFrete": "NFe/infNFe/total/ICMSTot/vFrete",
         "valorSeguro": "NFe/infNFe/total/ICMSTot/vSeg",
         "valorDesconto": "NFe/infNFe/total/ICMSTot/vDesc",
@@ -355,6 +356,8 @@
             "tributavel": "NFe/infNFe/det/prod/vUnTrib"
         },
         "valor": "NFe/infNFe/det/prod/vProd",
+        "valorUnitarioLiquido": "NFe/infNFe/det/prod/vUnComLiq",
+        "valorLiquido": "NFe/infNFe/det/prod/vProdLiq",
         "codigoEANTributavel": "NFe/infNFe/det/prod/cEANTrib",
         "codigoBarrasTributavel": "NFe/infNFe/det/prod/cBarraTrib",
         "valorFrete": "NFe/infNFe/det/prod/vFrete",
@@ -732,7 +735,8 @@
                 "origem_ICMSSN900": "NFe/infNFe/det/imposto/ICMS/ICMSSN900/orig",
                 "csosn_ICMSSN900": "NFe/infNFe/det/imposto/ICMS/ICMSSN900/CSOSN",
                 "aliquota_ICMSSN900": "NFe/infNFe/det/imposto/ICMS/ICMSSN900/pICMS",
-                "valor_ICMSSN900": "NFe/infNFe/det/imposto/ICMS/ICMSSN900/vICMS"
+                "valor_ICMSSN900": "NFe/infNFe/det/imposto/ICMS/ICMSSN900/vICMS",
+                "valorPrevisto_ICMSPrevistoPagtoAntecip": "NFe/infNFe/det/imposto/ICMS/ICMSPrevistoPagtoAntecip/vICMSPrevisto"
             },
             "is": {
                 "cst": "NFe/infNFe/det/imposto/IS/CSTIS",
