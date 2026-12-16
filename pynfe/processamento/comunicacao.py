@@ -25,7 +25,16 @@ from pynfe.utils.flags import (
     VERSAO_NFCOM,
     VERSAO_PADRAO,
 )
-from pynfe.utils.webservices import CTE, MDFE, NFCE, NFCOM, NFE, NFSE
+from pynfe.utils.webservices import (
+    CTE,
+    DOWNLOAD_PORTAL_MODELOS,
+    DOWNLOAD_PORTAL_SVRS,
+    MDFE,
+    NFCE,
+    NFCOM,
+    NFE,
+    NFSE,
+)
 
 from .assinatura import AssinaturaA1
 
@@ -240,19 +249,35 @@ class ComunicacaoSefaz(Comunicacao):
 
     def download_nota(self, modelo, chave, contingencia=False):
         """
-        Download da NFCom via Portal SVRS (HTML + extração do XML via JS).
+        Download do XML autorizado, por chave de acesso, no Portal de DF-e do SVRS
+        (HTML + extração do XML via JS). Modelos: nfcom, nf3e, nfag e nfgas
+        (DOWNLOAD_PORTAL_SVRS). O certificado pode ser do emitente ou do destinatário.
+
+        Levanta:
+          NotImplementedError  modelo sem download pelo portal
+          ValueError           chave inválida, chave de outro modelo, ou XML não devolvido
+          PermissionError      IP bloqueado pelo portal (muitas consultas seguidas)
         """
 
-        url = self._get_url(modelo=modelo, consulta="DOWNLOAD", contingencia=contingencia)
-
-        if modelo != "nfcom":
+        portal = DOWNLOAD_PORTAL_SVRS.get(str(modelo).lower())
+        if portal is None:
             raise NotImplementedError("Download not implemented for this model yet.")
+
+        url = self._get_url(modelo=modelo, consulta="DOWNLOAD", contingencia=contingencia)
 
         # validação da chave
         # A chave de acesso pode ser alfanumérica (CNPJ alfanumérico do emitente
         # embutido nas posições 7-20). Aceita também chaves 100% numéricas.
-        if not chave or not re.fullmatch(r"[0-9A-Z]{44}", str(chave).upper()):
-            raise ValueError("Chave NFCom inválida (esperado 44 caracteres [0-9A-Z])")
+        chave = str(chave or "").upper()
+        if not re.fullmatch(r"[0-9A-Z]{44}", chave):
+            raise ValueError("Chave de acesso inválida (esperado 44 caracteres [0-9A-Z])")
+        # a chave tem de ser do modelo pedido: consultar a chave de um modelo na página de outro
+        # devolve "não encontrado" e ainda gasta uma consulta do limite do portal
+        modelo_da_chave = DOWNLOAD_PORTAL_MODELOS.get(chave[20:22])
+        if modelo_da_chave != str(modelo).lower():
+            raise ValueError(
+                f"A chave é de um documento modelo {chave[20:22]}, não de {str(modelo).lower()}"
+            )
 
         certificado_a1 = CertificadoA1(self.certificado)
 
@@ -267,14 +292,14 @@ class ComunicacaoSefaz(Comunicacao):
             response = session.post(
                 url,
                 files={
-                    "sistema": (None, "Nfcom"),
+                    "sistema": (None, portal["sistema"]),
                     "OrigemSite": (None, "0"),
                     "Ambiente": (None, str(self._ambiente)),
-                    "ChaveAcessoDfe": (None, str(chave).upper()),
+                    "ChaveAcessoDfe": (None, chave),
                 },
                 headers={
                     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-                    "Referer": "https://dfe-portal.svrs.rs.gov.br/Nfcom",
+                    "Referer": portal["referer"],
                 },
                 cert=cert,
                 verify=False,
@@ -297,7 +322,8 @@ class ComunicacaoSefaz(Comunicacao):
             if not match:
                 raise ValueError(
                     "XML não encontrado no HTML retornado pelo portal SVRS. "
-                    "Pode ser chave inexistente, ambiente incorreto ou NFCom sem permissão."
+                    "Pode ser chave inexistente, ambiente incorreto ou documento sem permissão "
+                    "para o certificado usado."
                 )
 
             xml_js = match.group(1)
@@ -574,8 +600,9 @@ class ComunicacaoSefaz(Comunicacao):
         # O download de NFCom é feito no portal do SVRS, cuja URL já é absoluta e vale para
         # qualquer UF. Precisa ser resolvido antes dos ramos por UF: lá a URL é montada como
         # ambiente + caminho, o que produziria "https://nfcom.https://dfe-portal...".
-        if modelo == "nfcom" and consulta == "DOWNLOAD":
-            self.url = NFCOM["SVRS"][consulta]
+        # O mesmo vale para os demais modelos baixados pelo portal (NF3e, NFAg e NFGas).
+        if consulta == "DOWNLOAD" and str(modelo).lower() in DOWNLOAD_PORTAL_SVRS:
+            self.url = DOWNLOAD_PORTAL_SVRS[str(modelo).lower()]["url"]
             return self.url
         if contingencia:
             contingencia_svrs = ["AM", "BA", "CE", "GO", "MA", "MS", "MT", "PE", "PR"]
