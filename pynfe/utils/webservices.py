@@ -664,3 +664,38 @@ NFCOM = {
         "HOMOLOGACAO": "https://nfcom-homologacao.",
     },
 }
+
+# Download do XML autorizado, por chave de acesso, no Portal de DF-e do SVRS (página com certificado
+# digital do emitente ou do destinatário). Vale para qualquer UF atendida pelo SVRS; UF com
+# autorizador próprio não entrega o XML por aqui. Os endereços são os publicados no menu de cada
+# sistema em https://dfe-portal.svrs.rs.gov.br/<sistema> ("Download XML").
+#   url      endereço do formulário
+#   sistema  valor do campo "sistema" enviado no formulário
+#   referer  página de origem informada na requisição
+# NFCom: confirmado em produção. NF3e, NFAg e NFGas: mesmos formulário e resposta da NFCom por
+# analogia — confirmar o campo "sistema" com um download real de cada modelo.
+DOWNLOAD_PORTAL_SVRS = {
+    "nfcom": {
+        "url": NFCOM["SVRS"]["DOWNLOAD"],
+        "sistema": "Nfcom",
+        "referer": "https://dfe-portal.svrs.rs.gov.br/Nfcom",
+    },
+    "nf3e": {
+        "url": "https://dfe-portal.svrs.rs.gov.br/NF3ESSL/DownloadXMLDFe",
+        "sistema": "Nf3e",
+        "referer": "https://dfe-portal.svrs.rs.gov.br/Nf3e",
+    },
+    "nfag": {
+        "url": "https://dfe-portal.svrs.rs.gov.br/NFAGSSL/DownloadXMLDFe",
+        "sistema": "Nfag",
+        "referer": "https://dfe-portal.svrs.rs.gov.br/Nfag",
+    },
+    "nfgas": {
+        "url": "https://dfe-portal.svrs.rs.gov.br/NFGASSSL/DownloadXMLDFe",
+        "sistema": "Nfgas",
+        "referer": "https://dfe-portal.svrs.rs.gov.br/Nfgas",
+    },
+}
+
+# Código do modelo (posições 21-22 da chave de acesso) de cada documento baixável pelo portal.
+DOWNLOAD_PORTAL_MODELOS = {"62": "nfcom", "66": "nf3e", "75": "nfag", "76": "nfgas"}
