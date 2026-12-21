@@ -1,7 +1,7 @@
 # Dependencias basicas (alvo py3.12/3.14 — Fase 2 migracao ws360)
 requests>=2.32
 lxml>=6            # <5 impede py3.13/3.14; wheel py3.12 arm64 OK
-signxml>=4         # API de assinatura/verificacao mudou; validado com 5.x
+signxml>=4,<5.5    # API de assinatura/verificacao mudou; validado com 5.x. A 5.5 (19/12/2026) recusa SHA1 para assinar, e a NF-e assina em RSA-SHA1
 cryptography>=45   # load_pkcs12 via pkcs12.load_key_and_certificates (parser Rust aceita PFX legado)
 # pyOpenSSL nao e mais importado pelo pynfe (cert A1 usa cryptography.pkcs12).
 # Opcional para NFS-e (PyXB-X NAO instala em py3.14 — ver requirements-nfse.txt)
