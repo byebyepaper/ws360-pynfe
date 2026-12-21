@@ -32,7 +32,7 @@ setuptools.setup(
     install_requires=[
         "requests>=2.32",
         "lxml>=6",
-        "signxml>=4",
+        "signxml>=4,<5.5",  # 5.5 recusa SHA1 para assinar; a NF-e assina em RSA-SHA1
         "cryptography>=45",
         "suds-py3",
         "zeep>=4.3.2",
