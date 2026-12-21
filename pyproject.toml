@@ -23,7 +23,7 @@ line-length = 100
 # Estes pins existem para tooling poetry-like; mantidos consistentes com o alvo py3.14.
 [tool.poetry.dependencies]
 requests = "^2.32.4"
-signxml = ">=4"
+signxml = ">=4,<5.5"  # 5.5 recusa SHA1 para assinar; a NF-e assina em RSA-SHA1
 cryptography = ">=45"
 lxml = ">=6"
 
